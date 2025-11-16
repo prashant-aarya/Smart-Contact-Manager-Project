@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html 
+lang="en" 
+th:replace="~{base::parent(~{::#content},~{::title},~{::script})}">
+<head>
+    <title data-th-text="${loggedInUser.name}+' | Dashboard'">Dashboard Page</title>
+</head>
+<body>
+    
+    <div id="content">
+        <!--Sidebar-->
+
+        <!--user is logged in : sidebar -->
+    <div th:if="${loggedInUser}">
+        <div data-th-replace="~{user/sidebar::sidebar}"></div>
+    </div>
+
+        <div  class="sm:pl-64 pt-10" style="height: 1300px">
+        <!-- ===== Main Content Section ===== -->
+<main class="flex-1 p-6 sm:p-10 text-gray-800 dark:text-gray-200 bg-gray-50 dark:bg-gray-900 transition-colors duration-500">
+  
+  <!-- Welcome Section -->
+  <div class="text-center mb-10">
+    <h1 class="text-4xl font-bold mb-2">
+      Welcome to 
+      <span class="text-blue-600 dark:text-blue-400">Dashboard</span>
+    </h1>
+    <p class="text-gray-600 dark:text-gray-400 max-w-xl mx-auto">
+      Manage your contacts, messages, and profile with ease in SCM 2.0
+    </p>
+  </div>
+
+  <!-- Stats Cards -->
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-10">
+    
+    <!-- Card 1 -->
+    <div class="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-2xl p-6 shadow-md hover:shadow-blue-300/40 dark:hover:shadow-blue-500/30 hover:-translate-y-2 hover:scale-[1.02] transition-all duration-300 cursor-pointer">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-1">Total Contacts</h3>
+          <p class="text-gray-500 dark:text-gray-400 text-sm">View and manage all contacts</p>
+        </div>
+        <div class="bg-blue-100 dark:bg-blue-600/20 text-blue-600 dark:text-blue-400 p-3 rounded-xl">
+          <i class="fa-solid fa-address-book text-2xl"></i>
+        </div>
+      </div>
+      <div class="mt-4 text-3xl font-bold text-blue-600 dark:text-blue-400">120+</div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-2xl p-6 shadow-md hover:shadow-green-300/40 dark:hover:shadow-green-500/30 hover:-translate-y-2 hover:scale-[1.02] transition-all duration-300 cursor-pointer">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-1">Messages</h3>
+          <p class="text-gray-500 dark:text-gray-400 text-sm">Check and reply to messages</p>
+        </div>
+        <div class="bg-green-100 dark:bg-green-600/20 text-green-600 dark:text-green-400 p-3 rounded-xl">
+          <i class="fa-solid fa-comments text-2xl"></i>
+        </div>
+      </div>
+      <div class="mt-4 text-3xl font-bold text-green-600 dark:text-green-400">45</div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-2xl p-6 shadow-md hover:shadow-purple-300/40 dark:hover:shadow-purple-500/30 hover:-translate-y-2 hover:scale-[1.02] transition-all duration-300 cursor-pointer">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-1">Profile Status</h3>
+          <p class="text-gray-500 dark:text-gray-400 text-sm">Keep your account updated</p>
+        </div>
+        <div class="bg-purple-100 dark:bg-purple-600/20 text-purple-600 dark:text-purple-400 p-3 rounded-xl">
+          <i class="fa-solid fa-user text-2xl"></i>
+        </div>
+      </div>
+      <div class="mt-4 text-3xl font-bold text-purple-600 dark:text-purple-400">Active</div>
+    </div>
+  </div>
+
+  <!-- Activity + Quick Actions -->
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+    <!-- Recent Activity -->
+    <div class="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-2xl p-6 shadow-md hover:shadow-blue-200/40 dark:hover:shadow-blue-500/20 transition-all duration-300">
+      <h2 class="text-xl font-semibold mb-4 flex items-center gap-2 text-gray-900 dark:text-gray-100">
+        <i class="fa-solid fa-clock text-blue-600 dark:text-blue-400"></i> Recent Activity
+      </h2>
+      <ul class="space-y-3 text-gray-600 dark:text-gray-400 text-sm">
+        <li class="flex justify-between hover:text-gray-900 dark:hover:text-gray-200 transition">
+          <span>Added new contact “Amit Sharma”</span>
+          <span class="text-xs text-gray-500">2 hrs ago</span>
+        </li>
+        <li class="flex justify-between hover:text-gray-900 dark:hover:text-gray-200 transition">
+          <span>Updated profile details</span>
+          <span class="text-xs text-gray-500">1 day ago</span>
+        </li>
+        <li class="flex justify-between hover:text-gray-900 dark:hover:text-gray-200 transition">
+          <span>Messaged “Ravi Kumar”</span>
+          <span class="text-xs text-gray-500">3 days ago</span>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-2xl p-6 shadow-md hover:shadow-yellow-200/40 dark:hover:shadow-yellow-500/20 transition-all duration-300">
+      <h2 class="text-xl font-semibold mb-4 flex items-center gap-2 text-gray-900 dark:text-gray-100">
+        <i class="fa-solid fa-bolt text-yellow-500 dark:text-yellow-400"></i> Quick Actions
+      </h2>
+      <div class="flex flex-wrap gap-4">
+        <a data-th-href="@{/user/contacts/add}" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg text-sm transition">Add Contact</a>
+        <button class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg text-sm transition">Send Message</button>
+        <button class="bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded-lg text-sm transition">Edit Contact</button>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+
+    </div>
+    </div>
+
+    <script>
+        console.log("This is a Dashboard Page")
+    </script>
+
+</body>
+</html>

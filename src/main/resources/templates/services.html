@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en" th:replace="~{base::parent(~{::#content},~{::title},~{::script})}">
+<head>
+  <title>Services</title>
+
+  <!-- Font Awesome -->
+  <script src="https://kit.fontawesome.com/a2e0e6ad7a.js" crossorigin="anonymous"></script>
+
+  <style>
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fadeInUp {
+      animation: fadeInUp 1s ease-out forwards;
+    }
+  </style>
+</head>
+
+<body class="bg-gray-100 dark:bg-gray-900 text-gray-900 dark:text-gray-100 transition-all duration-300">
+
+  <!-- ✅ Proper top padding so content starts below fixed navbar -->
+  <section id="content" class="pt-18 pb-0">
+
+    <!-- Header -->
+    <div class="text-center px-6 mb-12 animate-fadeInUp">
+      <h1 class="text-5xl font-extrabold text-indigo-700 dark:text-indigo-400 mb-3">
+        Our Services
+      </h1>
+      <p class="text-lg text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
+        Explore the range of powerful and easy-to-use services offered by Smart Contact Manager (SCM)
+      </p>
+    </div>
+
+    <!-- Service Cards -->
+    <div class="max-w-6xl mx-auto grid md:grid-cols-3 gap-10 px-6 md:px-12 animate-fadeInUp">
+
+      <!-- Service 1 -->
+      <div class="p-8 bg-white dark:bg-gray-800 rounded-2xl shadow-lg hover:shadow-2xl 
+                  hover:scale-105 transition-transform duration-500 text-center">
+        <i class="fa-solid fa-address-book text-indigo-600 text-6xl mb-4"></i>
+        <h3 class="text-2xl font-semibold text-indigo-600 dark:text-indigo-400 mb-2">
+          Contact Management
+        </h3>
+        <p class="text-gray-600 dark:text-gray-300">
+          Easily add, update, and organize your contacts with a modern, intuitive dashboard.
+        </p>
+      </div>
+
+      <!-- Service 2 -->
+      <div class="p-8 bg-white dark:bg-gray-800 rounded-2xl shadow-lg hover:shadow-2xl 
+                  hover:scale-105 transition-transform duration-500 text-center">
+        <i class="fa-solid fa-lock text-indigo-600 text-6xl mb-4"></i>
+        <h3 class="text-2xl font-semibold text-indigo-600 dark:text-indigo-400 mb-2">
+          Secure Storage
+        </h3>
+        <p class="text-gray-600 dark:text-gray-300">
+          Keep your contacts safe with top-grade encryption and privacy-first architecture.
+        </p>
+      </div>
+
+      <!-- Service 3 -->
+      <div class="p-8 bg-white dark:bg-gray-800 rounded-2xl shadow-lg hover:shadow-2xl 
+                  hover:scale-105 transition-transform duration-500 text-center">
+        <i class="fa-solid fa-envelope-open-text text-indigo-600 text-6xl mb-4"></i>
+        <h3 class="text-2xl font-semibold text-indigo-600 dark:text-indigo-400 mb-2">
+          Email Integration
+        </h3>
+        <p class="text-gray-600 dark:text-gray-300">
+          Send personalized emails to your contacts directly from the platform using SMTP.
+        </p>
+      </div>
+
+      <!-- Service 4 -->
+      <div class="p-8 bg-white dark:bg-gray-800 rounded-2xl shadow-lg hover:shadow-2xl 
+                  hover:scale-105 transition-transform duration-500 text-center">
+        <i class="fa-solid fa-magnifying-glass text-indigo-600 text-6xl mb-4"></i>
+        <h3 class="text-2xl font-semibold text-indigo-600 dark:text-indigo-400 mb-2">
+          Smart Search
+        </h3>
+        <p class="text-gray-600 dark:text-gray-300">
+          Instantly find contacts using intelligent search filters and category-based sorting.
+        </p>
+      </div>
+
+      <!-- Service 5 -->
+      <div class="p-8 bg-white dark:bg-gray-800 rounded-2xl shadow-lg hover:shadow-2xl 
+                  hover:scale-105 transition-transform duration-500 text-center">
+        <i class="fa-solid fa-cloud-arrow-up text-indigo-600 text-6xl mb-4"></i>
+        <h3 class="text-2xl font-semibold text-indigo-600 dark:text-indigo-400 mb-2">
+          Cloud Sync
+        </h3>
+        <p class="text-gray-600 dark:text-gray-300">
+          Access your contact list anywhere, anytime — synced securely across all your devices.
+        </p>
+      </div>
+
+      <!-- Service 6 -->
+      <div class="p-8 bg-white dark:bg-gray-800 rounded-2xl shadow-lg hover:shadow-2xl 
+                  hover:scale-105 transition-transform duration-500 text-center">
+        <i class="fa-solid fa-chart-line text-indigo-600 text-6xl mb-4"></i>
+        <h3 class="text-2xl font-semibold text-indigo-600 dark:text-indigo-400 mb-2">
+          Insights & Analytics
+        </h3>
+        <p class="text-gray-600 dark:text-gray-300">
+          Get valuable insights about your contact network through data visualization and analytics.
+        </p>
+      </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-400 text-center py-6 mt-16">
+      <p class="text-sm">
+        © 2025 Smart Contact Manager | Designed & Developed by 
+        <span class="text-indigo-400 font-semibold">Prashant Arya</span>
+      </p>
+    </footer>
+  </section>
+
+  <script>
+    console.log("Services Page Loaded Successfully!");
+  </script>
+</body>
+</html>

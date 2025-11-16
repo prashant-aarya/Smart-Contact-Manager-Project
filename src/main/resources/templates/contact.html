@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en" data-th-replace="~{base::parent(~{::#content},~{::title},~{::script})}">
+<head>
+    <title>Contact Us</title>
+    <style>
+        @keyframes fadeInUp {
+          from { opacity: 0; transform: translateY(30px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fadeInUp { animation: fadeInUp 0.8s ease-out both; }
+    </style>
+</head>
+
+<body class="bg-gray-100 dark:bg-gray-900 text-gray-900 dark:text-gray-100">
+
+<section id="content" class="pt-18 pb-0">
+
+    <div class="text-center mb-12 animate-fadeInUp px-6">
+        <h1 class="text-5xl font-extrabold text-indigo-700 dark:text-indigo-400 mb-3">Contact Us</h1>
+        <p class="text-lg text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
+            Have a question or feedback? We'd love to hear from you!
+        </p>
+    </div>
+
+    <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-10 px-6 md:px-12 animate-fadeInUp">
+
+        <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg p-8">
+            <h2 class="text-2xl font-semibold text-indigo-600 dark:text-indigo-400 mb-4">Get in Touch</h2>
+            <p class="text-gray-600 dark:text-gray-300 mb-6">
+                Whether you’re facing an issue or want to collaborate, we’re just one message away.
+            </p>
+            <ul class="space-y-4 text-gray-700 dark:text-gray-300">
+                <li><i class="fa-solid fa-location-dot text-indigo-500"></i> Greater Noida, India</li>
+                <li><i class="fa-solid fa-envelope text-indigo-500"></i> import.prashantarya@gmail.com</li>
+                <li><i class="fa-solid fa-phone text-indigo-500"></i> +91 8439715705</li>
+            </ul>
+        </div>
+
+        <!-- ✅ Form -->
+        <form th:action="@{/contact}" method="post" th:object="${contactForm}"
+              class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg p-8">
+            <h2 class="text-2xl font-semibold text-indigo-600 dark:text-indigo-400 mb-4">Send a Message</h2>
+
+            <!-- ✅ Alert Messages -->
+            <div th:if="${successMessage}" class="bg-green-100 text-green-800 p-3 mb-4 rounded" th:text="${successMessage}"></div>
+            <div th:if="${errorMessage}" class="bg-red-100 text-red-800 p-3 mb-4 rounded" th:text="${errorMessage}"></div>
+
+            <div class="mb-4">
+                <label for="name" class="block text-sm font-medium mb-1">Your Name</label>
+                <input type="text" id="name" th:field="*{name}" required placeholder="Enter your name"
+                       class="w-full px-4 py-2 border border-gray-300 dark:border-gray-700 rounded-lg bg-transparent focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+            </div>
+
+            <div class="mb-4">
+                <label for="email" class="block text-sm font-medium mb-1">Email</label>
+                <input type="email" id="email" th:field="*{email}" required placeholder="Enter your email"
+                       class="w-full px-4 py-2 border border-gray-300 dark:border-gray-700 rounded-lg bg-transparent focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+            </div>
+
+            <div class="mb-4">
+                <label for="message" class="block text-sm font-medium mb-1">Message</label>
+                <textarea id="message" th:field="*{message}" rows="4" required placeholder="Write your message here..."
+                          class="w-full px-4 py-2 border border-gray-300 dark:border-gray-700 rounded-lg bg-transparent focus:ring-2 focus:ring-indigo-500 focus:outline-none"></textarea>
+            </div>
+
+            <button type="submit"
+                    class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2 px-4 rounded-lg transition-colors duration-300">
+                Send Message
+            </button>
+        </form>
+    </div>
+
+    <footer class="bg-gray-900 text-gray-400 text-center py-6 mt-16">
+        <p class="text-sm">
+            © 2025 Smart Contact Manager | Designed & Developed by
+            <span class="text-indigo-400 font-semibold">Prashant Arya</span>
+        </p>
+    </footer>
+
+</section>
+
+<script src="https://kit.fontawesome.com/a2e0e6ad7a.js" crossorigin="anonymous"></script>
+</body>
+</html>

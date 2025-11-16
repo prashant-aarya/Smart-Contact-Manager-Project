@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en" th:replace="~{base::parent(~{::#content},~{::title},~{::script})}">
+<head>
+  <title>About Page</title>
+  <style>
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fadeInUp {
+      animation: fadeInUp 1s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="bg-gray-100 dark:bg-gray-900 text-gray-900 dark:text-gray-100 transition-all duration-300">
+
+  <!-- ✅ Content below navbar -->
+  <div id="content" class="pt-10"> <!-- pt-24 = adjust for fixed navbar height -->
+
+    <!-- Header Section -->
+    <section class="text-center px-6 py-16 animate-fadeInUp">
+      <h1 class="text-5xl font-extrabold text-indigo-700 dark:text-indigo-400 mb-4">
+        About Smart Contact Manager
+      </h1>
+      <p class="text-lg text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
+        Smart Contact Manager (SCM) is your personal digital address book that helps you organize, manage, 
+        and secure your contacts with ease. Built with modern technology and a user-friendly interface, 
+        SCM is designed for simplicity and efficiency.
+      </p>
+    </section>
+
+    <!-- Features Section -->
+    <section class="bg-white dark:bg-gray-800 py-16 px-6 md:px-20 animate-fadeInUp">
+      <div class="max-w-6xl mx-auto grid md:grid-cols-3 gap-10 text-center">
+        <div class="p-6 bg-gray-50 dark:bg-gray-900 rounded-2xl shadow-lg hover:scale-105 transition-transform duration-500">
+          <img src="https://cdn-icons-png.flaticon.com/512/906/906343.png" alt="Secure" class="mx-auto w-16 mb-4">
+          <h3 class="text-xl font-semibold text-indigo-600 dark:text-indigo-400">Secure & Reliable</h3>
+          <p class="mt-2 text-gray-600 dark:text-gray-300">Your data is encrypted and stored safely, ensuring your contacts remain private and secure.</p>
+        </div>
+
+        <div class="p-6 bg-gray-50 dark:bg-gray-900 rounded-2xl shadow-lg hover:scale-105 transition-transform duration-500">
+          <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="Organize" class="mx-auto w-16 mb-4">
+          <h3 class="text-xl font-semibold text-indigo-600 dark:text-indigo-400">Organize Easily</h3>
+          <p class="mt-2 text-gray-600 dark:text-gray-300">Add, edit, or categorize your contacts effortlessly with a clean dashboard interface.</p>
+        </div>
+
+        <div class="p-6 bg-gray-50 dark:bg-gray-900 rounded-2xl shadow-lg hover:scale-105 transition-transform duration-500">
+          <img src="https://cdn-icons-png.flaticon.com/512/4221/4221405.png" alt="Access Anywhere" class="mx-auto w-16 mb-4">
+          <h3 class="text-xl font-semibold text-indigo-600 dark:text-indigo-400">Access Anywhere</h3>
+          <p class="mt-2 text-gray-600 dark:text-gray-300">Access your contacts anytime, anywhere — all you need is an internet connection.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-400 text-center py-6 mt-auto">
+      <p class="text-sm">
+        © 2025 Smart Contact Manager | Designed & Developed by 
+        <span class="text-indigo-400 font-semibold">Prashant Arya</span>
+      </p>
+    </footer>
+
+  </div>
+
+  <script>
+    console.log("About page loaded successfully!");
+  </script>
+
+</body>
+</html>

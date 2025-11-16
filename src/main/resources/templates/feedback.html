@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en"
+      th:replace="~{base::parent(~{::#content},~{::title},~{::script})}">
+
+<head>
+    <title>Feedback Form</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body>
+
+<div id="content" class="p-4 pt-24 flex justify-center">
+
+
+    <div class="w-full max-w-md bg-white dark:bg-gray-800 rounded-2xl shadow-lg p-6">
+        <h2 class="text-2xl font-semibold text-gray-800 dark:text-white text-center mb-4">
+            💬 We value your feedback
+        </h2>
+
+        <form class="space-y-5" th:action="@{/feedback}" th:object="${feed}" method="post">
+
+            <div>
+                <label class="block mb-2 text-sm font-medium text-gray-700 dark:text-gray-300">Your Name</label>
+                <input type="text" th:field="*{name}" placeholder="Enter your name"
+                       class="w-full p-3 border border-gray-300 dark:border-gray-700 rounded-lg bg-gray-50 dark:bg-gray-900">
+            </div>
+
+            <div>
+                <label class="block mb-2 text-sm font-medium text-gray-700 dark:text-gray-300">Your Email</label>
+                <input type="email" th:field="*{email}" placeholder="Enter your email"
+                       class="w-full p-3 border border-gray-300 dark:border-gray-700 rounded-lg bg-gray-50 dark:bg-gray-900">
+            </div>
+
+            <div>
+                <label class="block mb-2 text-sm font-medium text-gray-700 dark:text-gray-300">Your Feedback</label>
+                <textarea rows="4" th:field="*{feedback}" placeholder="Write your feedback here..."
+                          class="w-full p-3 border border-gray-300 dark:border-gray-700 rounded-lg bg-gray-50 dark:bg-gray-900 resize-none"></textarea>
+            </div>
+
+            <button type="submit"
+                    class="w-full py-3 text-white bg-blue-600 hover:bg-blue-700 rounded-lg font-medium shadow-md">
+                Submit Feedback
+            </button>
+
+            <p th:if="${message}" class="text-center text-green-600 mt-3 text-sm" th:text="${message}"></p>
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>

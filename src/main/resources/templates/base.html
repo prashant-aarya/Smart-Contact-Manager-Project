@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html class="dark"
+lang="en" 
+th:fragment="parent(content,title,script)"
+xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-th-replace="${title}">SCM</title>
+     <link th:href="@{/css/output.css}" rel="stylesheet">
+     <link rel="stylesheet" th:href="@{/css/style.css}">
+     <link href="https://cdn.jsdelivr.net/npm/flowbite@3.1.2/dist/flowbite.min.css" rel="stylesheet" />
+     <!-- ✅ Font Awesome (add this here, not inside <script>) -->
+    <link
+  rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+/>
+</head>
+<body class="dark:bg-gray-900 bg-gray-100 dark:text-white ">
+    
+    <!--Common Header-->
+    <!--user is logged in : navbar -->
+    <div th:if="${loggedInUser}">
+        <div data-th-replace="~{user/user_navbar::user-navbar}"></div>    
+    </div>
+
+    <!--user is not logged in : navbar -->
+    <div th:unless="${loggedInUser}">
+        <div data-th-replace="~{navbar::navbar}"></div> 
+    </div>
+
+
+    <!--Main Content-->
+    <div class="p-4">
+        <section data-th-replace="${content}">
+    </section>
+    </div>
+
+    <!--Common Footer-->
+
+    <!--<footer class="p-4">Footer : Smart Contact Manager 2.0 </footer>-->
+
+    <!--Flow bite content-->
+    <script src="https://cdn.jsdelivr.net/npm/flowbite@3.1.2/dist/flowbite.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    
+
+
+    <th:block data-th-replace="${script}"></th:block>
+
+</body>
+</html>
